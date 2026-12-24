@@ -1106,3 +1106,10 @@ input[type="range"]::-moz-range-thumb {
 @supports not (backdrop-filter: blur(2px)) {
   .glass { background: rgba(9, 16, 22, .82); }
 }
+
+/* ---------- responsive safety net: nothing may exceed the viewport ---------- */
+html,body{max-width:100%;overflow-x:hidden}
+img,video,iframe,svg,canvas{max-width:100%}
+img,video{height:auto}
+:where(div,section,article,figure,main,header,footer,nav,ul,ol,li,form,fieldset){min-width:0}
+:where(.wrap,.container,.prose,.hero-in,.grid,.split,.city,.card,.row,.flex){max-width:100%}
