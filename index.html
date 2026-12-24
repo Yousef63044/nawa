@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-instinct-full-screen>
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className += " js";</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نواة — قلب حاسوبي في المدار</title>
+<meta name="description" content="نواة: منظومة حاسوبية في المدار تردّ على الأرض في 0.7 ملّي ثانية. نموذج تصوّري بواجهة آلة.">
+<meta name="theme-color" content="#04060a">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="نواة — قلب حاسوبي في المدار">
+<meta property="og:description" content="منظومة حاسوبية على ارتفاع 550 كم. واجهة آلة، لا صفحة تعريفية.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%239ff3ff' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%239ff3ff'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='5' fill='none' stroke='%239ff3ff' stroke-opacity='.45' stroke-width='1' transform='rotate(-24 16 16)'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/plex-ar-200.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="fx-grain" aria-hidden="true"></div>
+<div class="fx-vignette" aria-hidden="true"></div>
+<div class="hud" aria-hidden="true">
+  <span class="hud-c hud-tl"></span><span class="hud-c hud-tr"></span>
+  <span class="hud-c hud-bl"></span><span class="hud-c hud-br"></span>
+  <span class="hud-tick hud-tick-r"></span><span class="hud-tick hud-tick-l"></span>
+</div>
+<div class="scroll-rail" aria-hidden="true"><i id="rail"></i></div>
+
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="نواة، أعلى الصفحة">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-ar">نواة</span>
+    <span class="brand-lat mono">NAWA</span>
+  </a>
+
+  <nav class="nav-links" aria-label="أقسام">
+    <a href="#pulse">النبض</a>
+    <a href="#structure">البنية</a>
+    <a href="#control">التحكم</a>
+    <a href="#log">السجل</a>
+  </nav>
+
+  <div class="nav-end">
+    <span class="chip mono"><i class="dot" aria-hidden="true"></i> ONLINE</span>
+    <a class="btn btn-sm" href="#access">اطلب الوصول</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 01 · HERO -->
+  <section class="hero" id="top">
+    <canvas class="core" id="core" aria-hidden="true"></canvas>
+    <div class="hero-halo" aria-hidden="true"></div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+
+    <div class="hero-body-grid">
+      <div class="hero-copy">
+        <p class="kicker mono reveal">NAWA · ORBITAL KERNEL · BUILD 9.4.3</p>
+        <h1 class="hero-title reveal" style="--d:1">نواة</h1>
+        <p class="hero-lede reveal" style="--d:2">قلبٌ حاسوبيٌّ في المدار.</p>
+        <p class="hero-text reveal" style="--d:3">
+          منظومة تعمل على ارتفاع 550 كيلومترًا، وتردّ على الأرض في 0.7 ملّي ثانية.
+          لا سحابة. لا مركز بيانات. نواة واحدة.
+        </p>
+        <div class="hero-actions reveal" style="--d:4">
+          <a class="btn btn-primary" href="#access">اطلب الوصول<span class="btn-glint" aria-hidden="true"></span></a>
+          <a class="btn btn-ghost" href="#pulse">شاهد النبض</a>
+        </div>
+      </div>
+
+      <aside class="hero-panel glass reveal" style="--d:3" aria-label="قراءات حيّة">
+        <div class="panel-head">
+          <span class="panel-title mono">LIVE TELEMETRY</span>
+          <span class="panel-live mono" id="panelLive"><i class="dot" aria-hidden="true"></i>REC</span>
+        </div>
+        <dl class="readouts">
+          <div class="readout"><dt class="mono">ALT</dt><dd><b data-count="550">0</b><small>كم</small></dd></div>
+          <div class="readout"><dt class="mono">LAT</dt><dd><b data-count="0.7" data-decimals="1">0</b><small>ms</small></dd></div>
+          <div class="readout"><dt class="mono">NODES</dt><dd><b data-count="12048" data-group="1">0</b></dd></div>
+          <div class="readout"><dt class="mono">LOAD</dt><dd><b data-count="61">0</b><small>%</small></dd></div>
+        </dl>
+        <div class="spark" aria-hidden="true" id="spark"></div>
+        <p class="panel-foot mono">SIG 98 · LOCK</p>
+      </aside>
+    </div>
+
+    <div class="hero-foot reveal" style="--d:5">
+      <span class="mono">33.4°N · 44.4°E</span>
+      <span class="scroll-hint"><i aria-hidden="true"></i>انزل</span>
+      <span class="mono">ELEV 550 KM</span>
+    </div>
+  </section>
+
+  <!-- 02 · PULSE -->
+  <section class="band" id="pulse" aria-labelledby="pulse-h">
+    <div class="band-inner">
+      <header class="band-head">
+        <p class="kicker mono"><span class="num">01</span> النبض <span class="sep" aria-hidden="true">/</span> <span class="lat mono">TELEMETRY</span></p>
+        <h2 id="pulse-h" class="band-title reveal">نبضٌ واحد، لكلّ الأرض.</h2>
+        <p class="band-lede reveal" style="--d:1">كل قرار يُحسب في المدار ويُعاد إلى الأرض في أقل من ملّي ثانية. لا شيء يمرّ عبر سحابة.</p>
+      </header>
+
+      <div class="stats">
+        <div class="stat glass reveal" style="--d:1">
+          <span class="stat-key mono">LATENCY</span>
+          <strong class="stat-val"><b data-count="0.7" data-decimals="1">0</b><small>ms</small></strong>
+          <span class="stat-note">متوسّط زمن الاستجابة</span>
+        </div>
+        <div class="stat glass reveal" style="--d:2">
+          <span class="stat-key mono">UPTIME</span>
+          <strong class="stat-val"><b data-count="99.999" data-decimals="3">0</b><small>%</small></strong>
+          <span class="stat-note">جهوزية خلال 24 شهرًا</span>
+        </div>
+        <div class="stat glass reveal" style="--d:3">
+          <span class="stat-key mono">NODES</span>
+          <strong class="stat-val"><b data-count="12048" data-group="1">0</b></strong>
+          <span class="stat-note">عُقدة نشطة الآن</span>
+        </div>
+        <div class="stat glass reveal" style="--d:4">
+          <span class="stat-key mono">MEMORY</span>
+          <strong class="stat-val"><b data-count="4.2" data-decimals="1">0</b><small>EB</small></strong>
+          <span class="stat-note">ذاكرة حيّة قابلة للقراءة</span>
+        </div>
+      </div>
+
+      <div class="wave glass reveal" style="--d:2">
+        <div class="wave-head">
+          <span class="mono">SIGNAL · 24H</span>
+          <span class="mono wave-now" id="waveNow">0.68 ms</span>
+        </div>
+        <div class="bars" id="bars" aria-hidden="true"></div>
+        <p class="wave-foot mono">PEAK 1.2 ms · MEAN 0.7 ms · DROPS 0</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · STRUCTURE -->
+  <section class="band band-alt" id="structure" aria-labelledby="structure-h">
+    <div class="band-inner">
+      <header class="band-head">
+        <p class="kicker mono"><span class="num">02</span> البنية <span class="sep" aria-hidden="true">/</span> <span class="lat mono">ARCHITECTURE</span></p>
+        <h2 id="structure-h" class="band-title reveal">ثلاث طبقات. لا أكثر.</h2>
+      </header>
+
+      <div class="stack-wrap">
+        <div class="stack" id="stack">
+          <article class="layer glass" data-layer="0">
+            <div class="layer-side"><span class="mono">L0</span></div>
+            <div class="layer-main">
+              <h3>النواة</h3>
+              <p>تستدلّ وتقرّر في المكان نفسه. لا رحلة إلى السحابة، ولا انتظار لدور في الطابور.</p>
+            </div>
+            <div class="layer-tag mono">CORE</div>
+          </article>
+          <article class="layer glass" data-layer="1">
+            <div class="layer-side"><span class="mono">L1</span></div>
+            <div class="layer-main">
+              <h3>الشبكة</h3>
+              <p>12,048 عُقدة تتبادل حالتها كل 40 ملّي ثانية، فتعرف كل عُقدة ما تعرفه الأخريات.</p>
+            </div>
+            <div class="layer-tag mono">MESH</div>
+          </article>
+          <article class="layer glass" data-layer="2">
+            <div class="layer-side"><span class="mono">L2</span></div>
+            <div class="layer-main">
+              <h3>الوصلة</h3>
+              <p>شعاع ضيّق واحد يربط المدار بالقاهرة، وإسطنبول، والرياض. الباقي صمت.</p>
+            </div>
+            <div class="layer-tag mono">UPLINK</div>
+          </article>
+        </div>
+
+        <dl class="specs glass reveal" style="--d:2">
+          <div><dt>الزمن من الطلب إلى القرار</dt><dd class="mono">0.7 ms</dd></div>
+          <div><dt>زمن مزامنة الحالة</dt><dd class="mono">40 ms</dd></div>
+          <div><dt>عرض نطاق الوصلة</dt><dd class="mono">1.4 Tb/s</dd></div>
+          <div><dt>الارتفاع المداري</dt><dd class="mono">550 km</dd></div>
+          <div><dt>زمن التشغيل دون تدخّل</dt><dd class="mono">731 d</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · CONTROL -->
+  <section class="band" id="control" aria-labelledby="control-h">
+    <div class="band-inner">
+      <header class="band-head">
+        <p class="kicker mono"><span class="num">03</span> التحكم <span class="sep" aria-hidden="true">/</span> <span class="lat mono">CONTROL</span></p>
+        <h2 id="control-h" class="band-title reveal">الواجهة تُحرّك النواة.</h2>
+        <p class="band-lede reveal" style="--d:1">هذه ليست صورة. حرّك أي مقبض، وستستجيب النواة في أعلى الصفحة في الإطار نفسه.</p>
+      </header>
+
+      <div class="console glass reveal" style="--d:2">
+        <div class="console-head">
+          <span class="mono">NAWA CONSOLE · CH 04</span>
+          <span class="mono console-state" id="consoleState">NOMINAL</span>
+        </div>
+
+        <div class="control">
+          <label for="cohesion">التماسك<span class="mono" id="cohesionOut">100</span></label>
+          <input id="cohesion" type="range" min="0" max="100" value="100" step="1" aria-describedby="cohesion-hint">
+          <p class="hint" id="cohesion-hint">كلّما قلّ التماسك، تباعدت الجزيئات عن قلب النواة.</p>
+        </div>
+
+        <div class="control">
+          <label for="spin">الدوران<span class="mono" id="spinOut">100</span></label>
+          <input id="spin" type="range" min="0" max="200" value="100" step="1">
+          <p class="hint">سرعة دوران النواة حول محورها.</p>
+        </div>
+
+        <div class="control-row">
+          <button class="btn btn-ghost" id="pulseBtn" type="button">أرسل نبضة</button>
+          <button class="btn btn-ghost" id="resetBtn" type="button">إعادة الضبط</button>
+          <span class="mono readout-line" id="readout">COH 100 · SPIN 1.00× · PULSE IDLE</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · LOG -->
+  <section class="band band-alt" id="log" aria-labelledby="log-h">
+    <div class="band-inner">
+      <header class="band-head">
+        <p class="kicker mono"><span class="num">04</span> السجل <span class="sep" aria-hidden="true">/</span> <span class="lat mono">LOG</span></p>
+        <h2 id="log-h" class="band-title reveal">ما قالته الآلة.</h2>
+      </header>
+
+      <div class="terminal glass reveal" style="--d:1">
+        <div class="terminal-head mono">
+          <span><i class="dot" aria-hidden="true"></i>/var/log/nawa</span>
+          <span>tail -f</span>
+        </div>
+        <ol class="terminal-body" id="terminal">
+          <li><time class="mono">03:41:07</time><span>uplink established · CAI <span class="ok mono">OK</span></span></li>
+          <li><time class="mono">03:41:09</time><span>kernel swap 9.4.2 → 9.4.3 · 0.4 ms</span></li>
+          <li><time class="mono">03:41:12</time><span>orbit adjust · Δv 0.02 m/s <span class="ok mono">OK</span></span></li>
+          <li><time class="mono">03:41:19</time><span>mesh sync · 12,048 nodes · 40 ms</span></li>
+          <li><time class="mono">03:41:24</time><span>model cache warm · 4.2 EB</span></li>
+          <li><time class="mono">03:41:31</time><span>decision served · 0.68 ms <span class="ok mono">OK</span></span></li>
+        </ol>
+        <p class="terminal-foot mono">6 entries · fictional sample</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · ACCESS -->
+  <section class="band band-access" id="access" aria-labelledby="access-h">
+    <div class="band-inner access-inner">
+      <p class="kicker mono"><span class="num">05</span> الوصول <span class="sep" aria-hidden="true">/</span> <span class="lat mono">ACCESS</span></p>
+      <h2 id="access-h" class="access-title reveal">بالدعوة فقط.</h2>
+      <p class="access-lede reveal" style="--d:1">نفتح 200 مقعد في كل دورة. اترك بريدك، وسيصلك رقمك في الطابور.</p>
+
+      <form class="access-form reveal" id="accessForm" style="--d:2" novalidate>
+        <label class="sr-only" for="email">البريد الإلكتروني</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="you@example.com" required>
+        <button class="btn btn-primary" type="submit">اطلب مقعدًا<span class="btn-glint" aria-hidden="true"></span></button>
+      </form>
+      <p class="access-result mono" id="accessResult" role="status" aria-live="polite"></p>
+      <p class="fine">نموذج تخيّلي لأغراض العرض. لا يُرسل أي بريد، ولا يُخزَّن أي شيء.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-row">
+    <span class="brand-ar">نواة</span>
+    <span class="mono">NAWA · ORBITAL KERNEL</span>
+    <span class="mono">CAIRO · 2026</span>
+  </div>
+  <div class="foot-row foot-fine">
+    <span>نموذج تصوّري. كل الأرقام تخيّلية.</span>
+    <span class="mono">HTML · CSS · WEBGL · 0 FRAMEWORKS</span>
+    <span class="mono">TYPE: IBM PLEX · OFL</span>
+  </div>
+</footer>
+
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
